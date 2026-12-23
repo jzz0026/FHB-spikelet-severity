@@ -1,0 +1,112 @@
+# Training settings of the 13 Ultralytics models (YOLO and RT-DETR): the Ultralytics
+# default hyper-parameters, identical for every model. No dataset-specific or
+# model-specific tuning, and one configuration per model.
+#
+# Deviations from the Ultralytics defaults (ultralytics/cfg/default.yaml), applied to every model:
+#   epochs 300, patience 0   fixed 300 epochs without early stopping, as for RF-DETR
+#                            (defaults: 100 epochs, patience 100). The full learning-rate
+#                            decay to lrf, and close_mosaic over the last 10 epochs, are
+#                            therefore always reached.
+#   imgsz 704                the input resolution of RF-DETR Large (default 640).
+#   seed                     passed on the command line (0, 1 or 2); the same seeds as RF-DETR.
+#
+# Optimizer: the Ultralytics default 'auto', which is not overridden. In Ultralytics 8.4.163
+#   it counts iterations with the nominal batch size (nbs 64), so for 523 images over 300
+#   epochs (about 2,700 iterations, below the threshold of 10,000) it selects the same
+#   optimizer for every model, independent of 'batch': AdamW with lr0 = 0.002 * 5 / (4 + nc)
+#   = 0.001429 for nc = 3 classes, beta1 0.9 and a warm-up bias learning rate of 0.
+#   lr0, momentum and warmup_bias_lr are therefore not set here, because 'auto' overrides them.
+#   The selected optimizer is printed in every training log
+#   ("optimizer: AdamW(lr=0.001429, momentum=0.9)").
+#
+# Batch size: the only setting that differs between models. It is the largest batch that
+#   fits on a 10-GB GPU (NVIDIA A100 MIG 1g.10gb). Gradients are accumulated to the nominal
+#   batch size of 64 (nbs), so the effective batch is 64 for every model.
+
+common:
+  imgsz: 704
+  epochs: 300
+  patience: 0          # 0 disables early stopping in Ultralytics
+  optimizer: auto
+  lrf: 0.01
+  weight_decay: 0.0005
+  warmup_epochs: 3.0
+  warmup_momentum: 0.8
+  box: 7.5
+  cls: 0.5
+  dfl: 1.5
+  close_mosaic: 10
+  amp: true
+  deterministic: true
+  cos_lr: false
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  mosaic: 1.0
+  mixup: 0.0
+  copy_paste: 0.0
+  auto_augment: randaugment
+  erasing: 0.4
+  workers: 8
+  pretrained: true
+
+models:
+  rtdetr_l:
+    framework: RTDETR
+    weights: rtdetr-l.pt
+    batch: 8
+  yolov8m:
+    framework: YOLO
+    weights: yolov8m.pt
+    batch: 16
+  yolov8x:
+    framework: YOLO
+    weights: yolov8x.pt
+    batch: 8
+  yolov9c:
+    framework: YOLO
+    weights: yolov9c.pt
+    batch: 8
+  yolov9e:
+    framework: YOLO
+    weights: yolov9e.pt
+    batch: 4
+  yolov10x:
+    framework: YOLO
+    weights: yolov10x.pt
+    batch: 2
+  yolo11s:
+    framework: YOLO
+    weights: yolo11s.pt
+    batch: 16
+  yolo11l:
+    framework: YOLO
+    weights: yolo11l.pt
+    batch: 8
+  yolo11x:
+    framework: YOLO
+    weights: yolo11x.pt
+    batch: 4
+  yolo12l:
+    framework: YOLO
+    weights: yolo12l.pt
+    batch: 8
+  yolo12x:
+    framework: YOLO
+    weights: yolo12x.pt
+    batch: 4
+  yolo26l:
+    framework: YOLO
+    weights: yolo26l.pt
+    batch: 8
+  yolo26x:
+    framework: YOLO
+    weights: yolo26x.pt
+    batch: 4

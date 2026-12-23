@@ -1,0 +1,38 @@
+# Model weights are not distributed here (available from the corresponding author)
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Images and annotations
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.heic
+*.HEIC
+data/
+testsets/
+models/
+
+# Outputs
+results/seed*/
+results/figures/
+results/box_level_predictions/
+*.xlsx
+!training/training_settings_seed*.xlsx
+*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+
+# Editors and systems
+.DS_Store
+.vscode/
+.idea/
